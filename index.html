@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#79c8ef">
+<title>Hühnerjagd V1</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;touch-action:none}
+#game{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#65bcea 0 57%,#b6d978 57% 100%)}
+#sun{position:absolute;width:9vh;height:9vh;border-radius:50%;right:8%;top:8%;background:#ffe071;box-shadow:0 0 35px #fff0a4}
+.cloud{position:absolute;width:18vh;height:5vh;background:#fff;border-radius:5vh;opacity:.9}.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}.cloud:before{width:7vh;height:7vh;left:3vh;top:-3vh}.cloud:after{width:9vh;height:9vh;right:2vh;top:-4vh}
+#c1{left:8%;top:15%}#c2{left:52%;top:25%;transform:scale(.7)}
+.hill{position:absolute;border-radius:50% 50% 0 0;background:#72b45d}.h1{left:-15%;bottom:18%;width:70%;height:38%}.h2{right:-20%;bottom:18%;width:75%;height:32%;background:#65a952}
+#ground{position:absolute;left:0;right:0;bottom:0;height:23%;background:linear-gradient(#75ae45,#426f2d)}
+.tree{position:absolute;bottom:14%;width:3vh;height:17vh;background:#6e4526;border-radius:1vh}.tree:after{content:"";position:absolute;width:14vh;height:14vh;border-radius:50%;background:#367f3b;left:50%;top:-7vh;transform:translateX(-50%);box-shadow:-5vh 3vh 0 #438d43,5vh 3vh 0 #2f7135}
+.t1{left:8%}.t2{right:9%;transform:scale(.8)}
+#fence{position:absolute;bottom:8%;left:0;right:0;height:5vh;border-top:1.5vh solid #a97a4c;border-bottom:1.5vh solid #a97a4c;opacity:.9}
+#hud{position:absolute;z-index:30;top:max(8px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800;text-shadow:0 2px 4px #000;font-size:clamp(16px,3.4vh,30px);pointer-events:none}
+#ammo{letter-spacing:2px}.shell{display:inline-block;width:9px;height:22px;margin:0 2px;border-radius:4px 4px 2px 2px;background:linear-gradient(#d8b447 0 30%,#b52c22 30%);box-shadow:0 1px 2px #000}.shell.empty{opacity:.2}
+.chicken{position:absolute;z-index:10;width:74px;height:54px;transform-origin:center;filter:drop-shadow(0 3px 2px #0005)}
+.body{position:absolute;left:14px;top:15px;width:43px;height:29px;border-radius:55% 50% 45% 50%;background:#eee}.wing{position:absolute;left:25px;top:17px;width:28px;height:17px;border-radius:70% 20% 70% 20%;background:#cfcfcf;transform-origin:left center;animation:flap .16s infinite alternate}.head{position:absolute;right:3px;top:5px;width:23px;height:23px;border-radius:50%;background:#f4f0df}.comb{position:absolute;right:9px;top:0;width:11px;height:9px;border-radius:50%;background:#d52d28}.beak{position:absolute;right:-8px;top:13px;border-left:10px solid #efb532;border-top:5px solid transparent;border-bottom:5px solid transparent}.eye{position:absolute;right:8px;top:10px;width:4px;height:4px;border-radius:50%;background:#111}.tail{position:absolute;left:3px;top:14px;border-right:18px solid #444;border-top:9px solid transparent;border-bottom:9px solid transparent}.leg{position:absolute;width:2px;height:12px;background:#d89d2e;top:40px}.l1{left:32px}.l2{left:42px}@keyframes flap{from{transform:rotate(25deg)}to{transform:rotate(-38deg)}}
+#cross{position:absolute;z-index:25;width:46px;height:46px;border:2px solid #fff;border-radius:50%;pointer-events:none;display:none;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #0008}#cross:before,#cross:after{content:"";position:absolute;background:#fff}#cross:before{width:58px;height:2px;left:-8px;top:20px}#cross:after{height:58px;width:2px;top:-8px;left:20px}
+.pop{position:absolute;z-index:40;font-weight:900;font-size:28px;color:#ffe344;text-shadow:0 2px 3px #000;pointer-events:none;animation:pop .65s forwards}@keyframes pop{to{transform:translateY(-55px) scale(1.3);opacity:0}}
+#flash{position:absolute;z-index:50;inset:0;background:#fff;opacity:0;pointer-events:none}.flash{animation:flash .08s}@keyframes flash{50%{opacity:.15}}
+#overlay{position:absolute;z-index:100;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px}.panel{width:min(520px,92vw);padding:24px;border-radius:24px;background:#17304eea;color:white;text-align:center;border:2px solid #ffffff44;box-shadow:0 12px 45px #0008}.panel h1{font-size:clamp(30px,7vh,58px);margin:0 0 6px}.panel p{opacity:.9;margin:8px 0 18px}.big{border:0;border-radius:15px;background:#f2c43d;color:#182436;font-weight:900;font-size:22px;padding:15px 30px;min-width:200px;box-shadow:0 5px 0 #a77e13}.small{font-size:14px;opacity:.75;margin-top:18px}.reload{position:absolute;z-index:45;left:50%;bottom:12%;transform:translateX(-50%);padding:11px 25px;border-radius:30px;background:#e5bd36;color:#1d2732;font-size:20px;font-weight:900;display:none;pointer-events:none;box-shadow:0 3px 10px #0008}
+@media(orientation:portrait){#game:after{content:"Für mehr Spielfläche iPhone drehen ↻";position:absolute;z-index:200;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;background:#000a;color:white;padding:9px 14px;border-radius:20px;font-size:13px;pointer-events:none}}
+</style>
+</head>
+<body>
+<div id="game">
+<div id="sun"></div><div class="cloud" id="c1"></div><div class="cloud" id="c2"></div>
+<div class="hill h1"></div><div class="hill h2"></div><div id="ground"></div><div class="tree t1"></div><div class="tree t2"></div><div id="fence"></div>
+<div id="hud"><div>Punkte <span id="score">0</span></div><div id="time">90</div><div id="ammo"></div></div>
+<div id="cross"></div><div id="flash"></div><div class="reload" id="reload">NACHLADEN …</div>
+<div id="overlay"><div class="panel"><h1>🐔 Hühnerjagd</h1><p>Tippe auf die fliegenden Hühner.<br>6 Schuss – danach wird automatisch nachgeladen.</p><button class="big" id="start">SPIEL STARTEN</button><div class="small">90 Sekunden · Highscore: <span id="high">0</span></div></div></div>
+</div>
+<script>
+(()=>{
+const game=document.getElementById('game'),scoreEl=document.getElementById('score'),timeEl=document.getElementById('time'),ammoEl=document.getElementById('ammo'),overlay=document.getElementById('overlay'),start=document.getElementById('start'),highEl=document.getElementById('high'),cross=document.getElementById('cross'),flash=document.getElementById('flash'),reloadEl=document.getElementById('reload');
+let score=0,time=90,ammo=6,playing=false,reloading=false,timer=null,spawnTimer=null,chickens=new Set();
+let high=+(localStorage.getItem('chickenHigh')||0);highEl.textContent=high;
+function drawAmmo(){ammoEl.innerHTML='';for(let i=0;i<6;i++){let s=document.createElement('i');s.className='shell'+(i>=ammo?' empty':'');ammoEl.appendChild(s)}}drawAmmo();
+function chickenHTML(){return '<div class="tail"></div><div class="body"></div><div class="wing"></div><div class="head"><div class="comb"></div><div class="eye"></div><div class="beak"></div></div><div class="leg l1"></div><div class="leg l2"></div>'}
+function spawn(){if(!playing)return;const c=document.createElement('div');c.className='chicken';c.innerHTML=chickenHTML();let dir=Math.random()<.5?1:-1;let scale=.65+Math.random()*.65;let y=70+Math.random()*Math.max(80,innerHeight*.48);let x=dir===1?-100:innerWidth+100;let speed=(100+Math.random()*150)*(1.2-scale*.25);c.style.left=x+'px';c.style.top=y+'px';c.style.transform=`scale(${dir*scale},${scale})`;game.appendChild(c);chickens.add(c);c.dataset.scale=scale;c.dataset.alive='1';let last=performance.now();function move(now){if(!playing||!c.isConnected)return;let dt=(now-last)/1000;last=now;x+=speed*dir*dt;c.style.left=x+'px';if((dir===1&&x>innerWidth+120)||(dir===-1&&x<-130)){remove(c);return}requestAnimationFrame(move)}requestAnimationFrame(move)}
+function remove(c){chickens.delete(c);c.remove()}
+function reload(){if(reloading||!playing)return;reloading=true;reloadEl.style.display='block';setTimeout(()=>{if(!playing)return;ammo=6;reloading=false;reloadEl.style.display='none';drawAmmo()},850)}
+function shoot(e){if(!playing||reloading)return;e.preventDefault();const p=e.touches?e.touches[0]:e;const x=p.clientX,y=p.clientY;cross.style.left=x+'px';cross.style.top=y+'px';cross.style.display='block';clearTimeout(cross._t);cross._t=setTimeout(()=>cross.style.display='none',120);flash.classList.remove('flash');void flash.offsetWidth;flash.classList.add('flash');ammo--;drawAmmo();
+let hit=null;for(const c of [...chickens].reverse()){const r=c.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){hit=c;break}}
+if(hit&&hit.dataset.alive==='1'){hit.dataset.alive='0';let sc=+hit.dataset.scale;let pts=sc<.85?30:sc<1.05?20:10;score+=pts;scoreEl.textContent=score;const pop=document.createElement('div');pop.className='pop';pop.textContent='+'+pts;pop.style.left=(x-15)+'px';pop.style.top=(y-15)+'px';game.appendChild(pop);setTimeout(()=>pop.remove(),700);hit.style.transition='transform .45s,top .45s,opacity .45s';hit.style.top=(innerHeight+80)+'px';hit.style.transform+=' rotate(180deg)';hit.style.opacity='.4';setTimeout(()=>remove(hit),450)}
+if(navigator.vibrate)navigator.vibrate(18);if(ammo<=0)reload()}
+function begin(){score=0;time=90;ammo=6;playing=true;reloading=false;scoreEl.textContent=0;timeEl.textContent=time;drawAmmo();overlay.style.display='none';reloadEl.style.display='none';chickens.forEach(remove);timer=setInterval(()=>{time--;timeEl.textContent=time;if(time<=0)end()},1000);function schedule(){if(!playing)return;spawn();spawnTimer=setTimeout(schedule,300+Math.random()*650)}schedule()}
+function end(){playing=false;clearInterval(timer);clearTimeout(spawnTimer);chickens.forEach(remove);reloadEl.style.display='none';if(score>high){high=score;localStorage.setItem('chickenHigh',high)}highEl.textContent=high;overlay.querySelector('h1').textContent='Zeit vorbei!';overlay.querySelector('p').innerHTML=`Dein Ergebnis: <b>${score} Punkte</b><br>Highscore: ${high}`;start.textContent='NOCHMAL SPIELEN';overlay.style.display='flex'}
+start.addEventListener('click',begin);game.addEventListener('pointerdown',e=>{if(e.target===start)return;shoot(e)},{passive:false});
+})();
+</script>
+</body>
+</html>
